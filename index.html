@@ -19,7 +19,7 @@
 <style>
 /* VOICE: confident, precise, quietly technical — a hiring-ready engineer's site.
    IDEA: a control-room readout: steel panels, one live signal trace, alarm-red accents for what matters.
-   PICTURE: his portrait inside a steel panel, a data trace drawing itself behind, readout chips around it.
+   PICTURE: his portrait on a clean card over a tilted red card, dot texture, one caption card beneath.
    COLOUR and TYPE: steel #d5dbe0, black, white, alarm red #e8251a; night #16191c. Inter Tight + Inter.
    LAYOUT: full-bleed bands, sticky nav, hero split text/portrait, project panels, timeline, contact console. */
 :root{color-scheme:light dark;
@@ -91,24 +91,26 @@ button{font:inherit;color:inherit}
 .soc{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;text-decoration:none;transition:transform .25s,background .25s,color .25s,border-color .25s}
 .soc:hover{transform:translateY(-3px);background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .soc svg{width:19px;height:19px}
-.stage{position:relative;aspect-ratio:4/4.6;max-width:500px;justify-self:end;width:100%}
-.panel{position:absolute;inset:6% 0 0 8%;border-radius:28px;background:var(--steel);overflow:hidden}
-.panel::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--ink) 7%,transparent) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,color-mix(in srgb,var(--ink) 7%,transparent) 31px 32px)}
-.trace{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.trace path{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s .5s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.portrait{position:absolute;inset:13% 9% 0 17%;z-index:2;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:var(--shadow);clip-path:inset(100% 0 0 0);animation:rise 1.1s .25s cubic-bezier(.7,0,.2,1) forwards}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
-@keyframes rise{to{clip-path:inset(0 0 0 0)}}
-.chip{position:absolute;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px;color:var(--muted);line-height:1.3;opacity:0;animation:pop .7s forwards,float 6s ease-in-out infinite}
-.chip b{display:block;font-family:"Inter Tight";font-size:19px;color:var(--ink)}
-.chip.c1{left:-2%;top:16%;animation-delay:1.1s,1.8s}.chip.c2{right:-4%;top:38%;animation-delay:1.3s,2.4s}
-.chip.c3{left:0;bottom:14%;animation-delay:1.5s,3s}.chip.c4{right:2%;bottom:3%;animation-delay:1.7s,1.4s}
-.chip.c4 b{color:var(--red)}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes float{50%{translate:0 -7px}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{justify-self:center;max-width:420px}}
-@media(max-width:480px){.chip{padding:8px 10px;font-size:12px}.chip b{font-size:16px}.chip.c2{right:-2%}}
+.stage{position:relative;width:100%;max-width:430px;justify-self:end;padding:0 26px 0 0}
+.dots{position:absolute;left:-30px;top:-26px;width:132px;height:100px;background-image:radial-gradient(color-mix(in srgb,var(--red) 60%,transparent) 1.7px,transparent 2px);background-size:16px 16px;opacity:0;animation:fadein 1s .9s forwards}
+.dots.b{left:auto;top:auto;right:-6px;bottom:118px;width:90px;height:110px;animation-delay:1.1s}
+@keyframes fadein{to{opacity:.75}}
+.frame{position:relative;aspect-ratio:4/4.9}
+.backcard{position:absolute;inset:0;border-radius:28px;background:linear-gradient(155deg,#ff6a5f 0%,var(--red) 50%,#a8120b 100%);transform:translate(0,0) rotate(0);opacity:0;animation:tilt 1.1s .45s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes tilt{to{opacity:1;transform:translate(20px,16px) rotate(4deg)}}
+.photo{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:var(--steel);box-shadow:0 30px 60px -28px rgba(0,0,0,.55);clip-path:inset(100% 0 0 0 round 28px);animation:rise 1.1s .2s cubic-bezier(.7,0,.2,1) forwards;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{to{clip-path:inset(0 0 0 0 round 28px)}}
+.frame:hover .photo{transform:translateY(-8px)}
+.frame:hover .photo img{transform:scale(1.03)}
+.frame:hover .backcard{transform:translate(26px,20px) rotate(6deg)}
+.cap{position:relative;margin-top:38px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);opacity:0;animation:pop .7s 1.2s forwards}
+.cap b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:16.5px;line-height:1.3}
+.cap span{font-size:14px;color:var(--muted)}
+.cap .gi{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#ff6a5f,var(--red))}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{justify-self:center;max-width:380px}}
+@media(max-width:480px){.stage{max-width:320px;padding-right:22px}.dots{left:-14px}}
 /* entrance */
 .in-up{opacity:0;transform:translateY(22px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
@@ -290,7 +292,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
 .lb .btn.ghost:hover{background:#fff;color:#0c0d0f}
 .toast{position:fixed;left:50%;bottom:24px;translate:-50% 30px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14px;z-index:120;opacity:0;transition:.35s;pointer-events:none}
 .toast.show{opacity:1;translate:-50% 0}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.in-up,.chip{opacity:1;transform:none}.portrait{clip-path:none}.trace path{stroke-dashoffset:0}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.in-up,.cap{opacity:1;transform:none}.dots{opacity:.75}.backcard{opacity:1;transform:translate(20px,16px) rotate(4deg)}.photo{clip-path:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -354,12 +356,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--red)}
     </div>
   </div>
   <div class="stage" aria-label="Portrait of Huzaifa Muhammad Bello">
-    <div class="panel"><svg class="trace" viewBox="0 0 400 460" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 330 L40 318 L70 340 L105 262 L140 290 L175 210 L205 236 L240 150 L275 196 L310 120 L345 168 L380 86 L420 104"/></svg></div>
-    <div class="portrait"><img src="img/huzaifa.webp" alt="Huzaifa Muhammad Bello in a black suit and tie" width="900" height="1011"></div>
-    <div class="chip c1"><b>M.Tech</b>CSE · Integral University</div>
-    <div class="chip c2"><b>99%</b>CNN accuracy</div>
-    <div class="chip c3"><b>Published</b>IJDDT · 2026</div>
-    <div class="chip c4"><b>Top 100</b>Africa Future Leader</div>
+    <div class="dots" aria-hidden="true"></div><div class="dots b" aria-hidden="true"></div>
+    <div class="frame"><div class="backcard" aria-hidden="true"></div><div class="photo"><img src="img/huzaifa.webp" alt="Huzaifa Muhammad Bello in a black suit and tie" width="900" height="1011"></div></div>
+    <div class="cap"><div><b>M.Tech, Computer Science &amp; Engineering</b><span>Integral University, Lucknow</span></div><span class="gi"><svg class="icon" style="width:22px;height:22px" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5L12 14z" fill="currentColor"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M21 10v5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span></div>
   </div>
 </div></section>
 
